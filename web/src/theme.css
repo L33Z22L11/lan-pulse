@@ -1,0 +1,265 @@
+@import "tailwindcss" source(none);
+@source "./";
+@custom-variant dark (&:where(.dark, .dark *));
+:root {
+  color-scheme: light;
+  --chart-down: #087f75;
+  --chart-up: #476fc1;
+  --bg: #f6f7f8;
+  --card: #fff;
+  --fg: #191d21;
+  --muted: #f0f2f3;
+  --mf: #616971;
+  --edge: #dde1e4;
+  --primary: #126457;
+  --onprimary: #fff;
+  --accent: #e9f3ef;
+  --accent-fg: #0d6050;
+  --ring: #168776;
+  --segment-track: #eceff1;
+  --segment-active: var(--card);
+}
+:root.dark {
+  color-scheme: dark;
+  --chart-down: #65d6bb;
+  --chart-up: #87aaff;
+  --bg: #131516;
+  --card: #1b1e20;
+  --fg: #edf0f1;
+  --muted: #262a2d;
+  --mf: #abb1b7;
+  --edge: #34393c;
+  --primary: #7cd6bf;
+  --onprimary: #102922;
+  --accent: #203b34;
+  --accent-fg: #9fe5cd;
+  --ring: #68c4a8;
+  --segment-track: #25292c;
+  --segment-active: #42484c;
+}
+@theme inline {
+  --spacing-topbar: 3.5rem;
+  --color-background: var(--bg);
+  --color-card: var(--card);
+  --color-card-foreground: var(--fg);
+  --color-foreground: var(--fg);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--mf);
+  --color-border: var(--edge);
+  --color-input: var(--edge);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--onprimary);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--fg);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-fg);
+  --color-ring: var(--ring);
+  --color-destructive: #dc4444;
+  --font-sans:
+    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+@layer components {
+  .segment-list {
+    @apply max-w-full items-center gap-0.5 rounded-lg p-1 text-muted-foreground;
+    background: var(--segment-track);
+  }
+  .segment-option {
+    @apply inline-flex h-7 items-center justify-center rounded-md text-xs font-medium whitespace-nowrap hover:text-foreground disabled:opacity-50 focus-visible:outline-ring;
+  }
+  .segment-option:is([data-state="active"], [aria-pressed="true"]) {
+    background: var(--segment-active);
+    color: var(--fg);
+    box-shadow:
+      0 1px 3px #00000014,
+      0 0 0 1px #00000005;
+  }
+}
+@layer base {
+  * {
+    border-color: var(--edge);
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  a,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  svg.lucide {
+    stroke-width: 1.75;
+  }
+  button:not(:disabled),
+  [role="combobox"] {
+    cursor: pointer;
+  }
+}
+.pulse-dot {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 13%, transparent);
+  animation: breathe 3.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--ring) 5%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot {
+    animation: none;
+  }
+}
+
+[data-slot="select-item"][data-state="checked"] {
+  color: var(--accent-fg);
+  font-weight: 650;
+}
+[data-slot="select-item"][data-highlighted] {
+  color: var(--onprimary);
+  background: var(--primary);
+}
+[data-col="name"],
+[data-col="identity"] {
+  white-space: normal;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+[data-slot="table-container"] {
+  container-type: inline-size;
+  scrollbar-width: thin;
+}
+[data-slot="sheet-content"],
+[data-slot="device-scroll"],
+[data-slot="sidebar"] nav {
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+[data-slot="table-cell"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.compact-table [data-slot="table-cell"] {
+  padding-block: 0.3rem;
+}
+[data-slot="table"][data-measuring] {
+  table-layout: auto;
+  --fit-width: max-content;
+}
+[data-slot="table"][data-measuring] .truncate {
+  max-width: none;
+}
+[data-slot="table"][data-measuring] colgroup,
+[data-slot="table"][data-measuring] [data-secondary] {
+  display: none;
+}
+.stacked-table:not([data-measuring]),
+.stacked-table:not([data-measuring]) :is(thead, tbody) {
+  display: block;
+}
+.stacked-table:not([data-measuring]) colgroup {
+  display: none;
+}
+.stacked-table:not([data-measuring]) tr {
+  display: grid;
+  align-items: center;
+}
+.stacked-table:not([data-measuring]) th {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.stacked-table td[data-secondary] {
+  padding-top: 0;
+}
+.stacked-table tr:has([data-secondary]) td[data-col] {
+  padding-bottom: 0.375rem;
+}
+.peer-table [data-field="ip"] .font-mono {
+  column-gap: 0.625rem;
+  font-size: 11px;
+}
+.peer-table .stacked-table [data-col="mode"] {
+  padding-inline: 3px;
+}
+.stacked-table [data-slot="device-icon"]:not(.size-5) {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+.stacked-table [data-col="identity"] .text-sm,
+.stacked-table [data-col="name"] .text-sm {
+  font-size: 13px;
+}
+.stacked-table [data-field="ip"] {
+  flex-basis: 100%;
+}
+.rank-table [data-secondary] > div {
+  justify-content: space-between;
+  font-size: 11px;
+  column-gap: 0.5rem;
+}
+.stacked-table [data-field] .whitespace-normal {
+  max-width: 100%;
+}
+.column-grip {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 14px;
+  touch-action: none;
+  user-select: none;
+  cursor: col-resize;
+}
+.column-grip::after {
+  content: "";
+  display: block;
+  width: 2px;
+  height: 15px;
+  margin: auto;
+  background: var(--edge);
+  border-radius: 2px;
+}
+.column-grip:hover::after,
+.column-grip:focus-visible::after,
+.column-grip:active::after {
+  background: var(--primary);
+  height: 75%;
+}
+@media (pointer: coarse) {
+  .column-grip {
+    width: 20px;
+  }
+}
+@container (max-width: 980px) {
+  [data-slot="table-head"] {
+    padding-inline: 8px 16px;
+  }
+  [data-slot="table-cell"] {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  [data-slot="table-cell"][data-col="ip"] .text-sm {
+    font-size: 12px;
+  }
+  [data-slot="table-cell"][data-col="last_seen"] {
+    font-size: 12px;
+  }
+}
+@container (max-width: 520px) {
+  [data-slot="table-head"] {
+    padding-inline: 6px 16px;
+  }
+  [data-slot="table-cell"] {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+}

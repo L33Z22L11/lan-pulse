@@ -1,0 +1,14 @@
+[Unit]
+Description=Read-only Mihomo traffic monitor
+
+[Service]
+Type=simple
+WorkingDirectory=%h/apps/mihomo-traffic-monitor
+ExecStart=/usr/bin/python3 -u %h/apps/mihomo-traffic-monitor/monitor.py
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

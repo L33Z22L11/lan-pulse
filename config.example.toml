@@ -1,0 +1,36 @@
+[server]
+listen = "0.0.0.0"
+port = 9095
+timezone = "Asia/Shanghai"
+# Initial value for a new SQLite database. Later changes are made on the settings page.
+sample_seconds = 5
+# database = "/var/lib/lanpulse/traffic.sqlite3"
+
+[network]
+# Empty lists use the host's actual topology and service inventory.
+interfaces = []
+networks = []
+services = []
+# gateway = "192.0.2.1"
+
+[sources]
+mihomo_url = "http://127.0.0.1:9090"
+# mihomo_secret_file = "mihomo.secret" # Separate file owned by the service user, mode 0600
+leases = "/var/lib/misc/dnsmasq.leases"
+# router_credentials = "~/.config/mihomo-traffic-monitor/rd16.env"
+# oui_database = "/var/lib/lanpulse/oui.sqlite3"
+
+[probes]
+# Set either URL to "" to disable that outbound request.
+direct_url = "https://www.baidu.com/"
+proxy_url = "https://www.gstatic.com/generate_204"
+proxy_port = 7890 # Local HTTP CONNECT proxy
+
+[plugins]
+router = "xiaomi" # "disabled" or a local router plugin
+providers = ["discovery"]
+plugin_directory = "plugins"
+# To enable the example, copy examples/plugins/site_labels.py into plugin_directory,
+# add "site_labels" to providers, and replace the documentation address below.
+# [plugins.options.site_labels.names]
+# "192.0.2.12" = "Studio display"

@@ -1,0 +1,18 @@
+{
+  "apple": {
+    "repository": "blacktop/ipsw",
+    "revision": "c919d427621f4bfc79773a29c951c17625f10dc6",
+    "path": "pkg/info/data/ipsw_db.json",
+    "sha256": "d9f7f07e728fcd2800b3e789e1ebfa22155eb7cefc3924fe6f12b4667d1cb082",
+    "license": "MIT",
+    "license_sha256": "1be9aa3150025004e57f170ce29dab4825b41dc0f05414eb7751411517a6ef6e"
+  },
+  "android": {
+    "repository": "bsthen/device-models",
+    "revision": "2487ee3339614b595faf1839eca71c34dcdb45a1",
+    "path": "devices.json",
+    "sha256": "1f2e47f34636916b10fa8c7352a925634498ff377a50b054dd77517e4586bcc4",
+    "license": "Apache-2.0",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+}
